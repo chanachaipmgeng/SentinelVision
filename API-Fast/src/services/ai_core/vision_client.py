@@ -59,11 +59,14 @@ class SyncAiCoreVisionClient:
 
 def get_vision_ai_core_client() -> SyncAiCoreVisionClient:
     global _vision_client
-    url = (settings.AI_CORE_VISION_URL or "").strip()
-    key = (settings.AI_CORE_API_KEY or "").strip()
+    from .urls import ai_core_api_key, resolve_ai_core_process_url
+
+    url = resolve_ai_core_process_url("vision")
+    key = ai_core_api_key()
     if not url or not key:
         raise RuntimeError(
-            "Vision AI core client requested but AI_CORE_VISION_URL / AI_CORE_API_KEY empty"
+            "Vision AI core client requested but AI_CORE_VISION_URL (or AI_CORE_MGMT_URL) / "
+            "AI_CORE_API_KEY empty"
         )
     if _vision_client is None:
         timeout = float(getattr(settings, "AI_CORE_VISION_TIMEOUT_SECONDS", 30.0) or 30.0)

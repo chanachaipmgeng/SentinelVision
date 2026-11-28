@@ -9,8 +9,6 @@ from typing import Any, Literal
 
 import httpx
 
-from ...config.settings import settings
-
 logger = logging.getLogger(__name__)
 
 _client: "AsyncAiCoreClient | None" = None
@@ -105,10 +103,14 @@ class AsyncAiCoreClient:
 def get_ai_core_client() -> AsyncAiCoreClient:
     """Lazy process-wide client (settings must have URL + key)."""
     global _client
-    url = (settings.AI_CORE_URL or "").strip()
-    key = (settings.AI_CORE_API_KEY or "").strip()
+    from .urls import ai_core_api_key, resolve_ai_core_process_url
+
+    url = resolve_ai_core_process_url("gateway")
+    key = ai_core_api_key()
     if not url or not key:
-        raise RuntimeError("AI core client requested but AI_CORE_URL / AI_CORE_API_KEY are empty")
+        raise RuntimeError(
+            "AI core client requested but AI_CORE_URL (or AI_CORE_MGMT_URL) / AI_CORE_API_KEY empty"
+        )
     if _client is None:
         _client = AsyncAiCoreClient(url, key)
     return _client

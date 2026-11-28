@@ -80,10 +80,15 @@ class SyncAiCoreFaceClient:
 
 def get_face_ai_core_client() -> SyncAiCoreFaceClient:
     global _face_client
-    url = (settings.AI_CORE_FACE_URL or "").strip()
-    key = (settings.AI_CORE_API_KEY or "").strip()
+    from .urls import ai_core_api_key, resolve_ai_core_process_url
+
+    url = resolve_ai_core_process_url("face")
+    key = ai_core_api_key()
     if not url or not key:
-        raise RuntimeError("Face AI core client requested but AI_CORE_FACE_URL / AI_CORE_API_KEY empty")
+        raise RuntimeError(
+            "Face AI core client requested but AI_CORE_FACE_URL (or AI_CORE_MGMT_URL) / "
+            "AI_CORE_API_KEY empty"
+        )
     if _face_client is None:
         timeout = float(getattr(settings, "AI_CORE_FACE_TIMEOUT_SECONDS", 30.0) or 30.0)
         _face_client = SyncAiCoreFaceClient(url, key, timeout=timeout)

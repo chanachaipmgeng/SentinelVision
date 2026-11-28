@@ -314,6 +314,9 @@ class Settings(BaseSettings):
     # Shared ai-core-service gateway (Phase 1 LLM). Enabled only when BOTH are set (2A flag).
     AI_CORE_URL: str = ""
     AI_CORE_API_KEY: str = ""
+    # Optional management BFF (:8093). When set (with API key) and a process URL is empty,
+    # clients use `{AI_CORE_MGMT_URL}/v1/core/{gateway|face|vision}` — same as Ops Console.
+    AI_CORE_MGMT_URL: str = ""
     # Phase 2 face-inference process (apps/face :8089). Enabled only with API key.
     AI_CORE_FACE_URL: str = ""
     AI_CORE_FACE_TIMEOUT_SECONDS: float = 30.0

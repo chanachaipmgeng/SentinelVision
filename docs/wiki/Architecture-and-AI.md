@@ -37,6 +37,6 @@ npm run fetch-silero-vad
 - **AI Copilot (`app-ask-dock` → `POST /sentinel/company/{companyId}/assistant/chat`):**
   - สตรีมคำตอบแบบ Server-Sent Events (`event: status`, `event: token`)
   - รองรับการเปิด/ปิดเสียง (`Speak Orb` + Silero VAD)
-  - เมื่อตั้งครบทั้ง `AI_CORE_URL` + `AI_CORE_API_KEY` จะเรียก **ai-core-service** (`/v1/llm/stream`) โดยยังฝัง `LIVE_COMPANY_SNAPSHOT` ในพรอมป์ของ Sentinel
+  - เมื่อตั้งครบทั้ง `AI_CORE_URL` (หรือ `AI_CORE_MGMT_URL`) + `AI_CORE_API_KEY` จะเรียก **ai-core-service** (`/v1/llm/stream`) โดยยังฝัง `LIVE_COMPANY_SNAPSHOT` ในพรอมป์ของ Sentinel
   - ไม่ตั้ง ai-core → ใช้ Gemini ตรงผ่าน `GOOGLE_API_KEY`; ไม่มีคีย์ → Fallback สรุปข้อมูลสดจาก PostgreSQL ของบริษัทนั้น
-  - Face / vision / YOLO / InsightFace ยังรันใน Sentinel (ยังไม่ cut over ไป ai-core)
+  - Face / people YOLO: opt-in ผ่าน `AI_CORE_FACE_URL` / `AI_CORE_VISION_URL` (หรือรวมผ่าน `AI_CORE_MGMT_URL` → `/v1/core/*`); ถ้าไม่ตั้งหรือเรียกพังจะ fallback เครื่องยนต์ local ของ Sentinel

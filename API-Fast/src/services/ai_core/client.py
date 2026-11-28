@@ -9,8 +9,6 @@ from typing import Any, Literal
 
 import httpx
 
-from ...config.settings import settings
-
 logger = logging.getLogger(__name__)
 
 _client: "AsyncAiCoreClient | None" = None
